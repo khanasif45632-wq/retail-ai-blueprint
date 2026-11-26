@@ -1,0 +1,941 @@
+{
+  "criteria": [
+    "Value",
+    "Feasibility",
+    "Data readiness",
+    "Safety",
+    "Time to impact"
+  ],
+  "weights": [
+    0.35,
+    0.2,
+    0.2,
+    0.15,
+    0.1
+  ],
+  "cases": [
+    {
+      "id": "UC01",
+      "name": "Demand forecasting and replenishment",
+      "scores": [
+        5,
+        4,
+        4,
+        4,
+        4
+      ],
+      "chain": "Inventory",
+      "reason": "Stock availability and capital exposure recur across stores. Item sales and stock are plausible inputs. Stock corrections and planner approval remain prerequisites.",
+      "decision": "Pilot first after data gate.",
+      "score": 4.35,
+      "rank": 1
+    },
+    {
+      "id": "UC02",
+      "name": "Invoice matching and exception triage",
+      "scores": [
+        3,
+        5,
+        4,
+        5,
+        5
+      ],
+      "chain": "Procurement",
+      "reason": "Structured invoices and purchase orders support a narrow rules-first workflow. Lower enterprise value than inventory, with limited customer exposure.",
+      "decision": "Reserve quick win if inventory data fails.",
+      "score": 4.1,
+      "rank": 2
+    },
+    {
+      "id": "UC03",
+      "name": "Inventory anomaly detection",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "chain": "Store operations",
+      "reason": "Stock movement reconciliation can use the same data pipeline and help resolve phantom inventory. Alerts still require cycle counts.",
+      "decision": "Bundle limited checks into pilot, avoid duplicate benefits.",
+      "score": 4.0,
+      "rank": 3
+    },
+    {
+      "id": "UC04",
+      "name": "Markdown and expiry optimisation",
+      "scores": [
+        5,
+        3,
+        3,
+        3,
+        3
+      ],
+      "chain": "Merchandising",
+      "reason": "High potential on waste but lot expiry, price history and execution labels may be incomplete. Price changes need controlled trials.",
+      "decision": "Later phase after expiry data capture.",
+      "score": 3.7,
+      "rank": 4
+    },
+    {
+      "id": "UC05",
+      "name": "Supplier delay prediction",
+      "scores": [
+        4,
+        3,
+        3,
+        4,
+        3
+      ],
+      "chain": "Sourcing",
+      "reason": "Availability depends on delivery reliability. Receipt timestamps and supplier events need joining before supervised modelling.",
+      "decision": "Later phase after delivery event history.",
+      "score": 3.5,
+      "rank": 5
+    },
+    {
+      "id": "UC06",
+      "name": "Store labour demand planning",
+      "scores": [
+        3,
+        4,
+        3,
+        3,
+        4
+      ],
+      "chain": "Store operations",
+      "reason": "Potential scheduling value, but workload and footfall labels are assumed immature. Employment and fairness controls add validation work.",
+      "decision": "Defer until workload labels and consultation exist.",
+      "score": 3.3,
+      "rank": 6
+    },
+    {
+      "id": "UC07",
+      "name": "Customer service assistant",
+      "scores": [
+        2,
+        4,
+        3,
+        3,
+        5
+      ],
+      "chain": "Customer service",
+      "reason": "A narrow FAQ service is feasible but policy accuracy and escalation matter. Its value is less directly tied to the main inventory problem.",
+      "decision": "Defer pending reliable knowledge base and call volumes.",
+      "score": 3.05,
+      "rank": 7
+    },
+    {
+      "id": "UC08",
+      "name": "Personalised offers",
+      "scores": [
+        4,
+        3,
+        2,
+        2,
+        3
+      ],
+      "chain": "Sales",
+      "reason": "Promising demand uplift depends on identity matching and lawful customer data use. Incrementality and consent are unverified.",
+      "decision": "Defer until consent and holdout design are ready.",
+      "score": 3.0,
+      "rank": 8
+    },
+    {
+      "id": "UC09",
+      "name": "Dynamic price optimisation",
+      "scores": [
+        4,
+        2,
+        2,
+        2,
+        2
+      ],
+      "chain": "Pricing",
+      "reason": "Needs elasticity, competitor data and guardrails. Margin attribution and price consistency create avoidable early complexity.",
+      "decision": "Defer until controlled price experiments are possible.",
+      "score": 2.7,
+      "rank": 10
+    },
+    {
+      "id": "UC10",
+      "name": "Computer vision shelf gaps",
+      "scores": [
+        4,
+        2,
+        1,
+        2,
+        2
+      ],
+      "chain": "Store operations",
+      "reason": "Camera placement, annotation and hardware add cost. Customer images and store lighting increase implementation risk.",
+      "decision": "Reject from first wave, reconsider after hardware trial.",
+      "score": 2.5,
+      "rank": 11
+    },
+    {
+      "id": "UC11",
+      "name": "Computer vision shrink detection",
+      "scores": [
+        4,
+        1,
+        1,
+        1,
+        1
+      ],
+      "chain": "Loss prevention",
+      "reason": "Sparse labels, surveillance exposure and false accusations make deployment difficult with limited internal skills.",
+      "decision": "Reject from first wave, require privacy and error review.",
+      "score": 2.05,
+      "rank": 12
+    },
+    {
+      "id": "UC12",
+      "name": "Generative marketing content",
+      "scores": [
+        2,
+        4,
+        3,
+        2,
+        4
+      ],
+      "chain": "Marketing",
+      "reason": "Fast drafts are possible, but brand and factual review consume time. No measured spend or conversion baseline establishes material value.",
+      "decision": "Defer until campaign workflow and attribution exist.",
+      "score": 2.8,
+      "rank": 9
+    }
+  ],
+  "ranked": [
+    {
+      "id": "UC01",
+      "name": "Demand forecasting and replenishment",
+      "scores": [
+        5,
+        4,
+        4,
+        4,
+        4
+      ],
+      "chain": "Inventory",
+      "reason": "Stock availability and capital exposure recur across stores. Item sales and stock are plausible inputs. Stock corrections and planner approval remain prerequisites.",
+      "decision": "Pilot first after data gate.",
+      "score": 4.35,
+      "rank": 1
+    },
+    {
+      "id": "UC02",
+      "name": "Invoice matching and exception triage",
+      "scores": [
+        3,
+        5,
+        4,
+        5,
+        5
+      ],
+      "chain": "Procurement",
+      "reason": "Structured invoices and purchase orders support a narrow rules-first workflow. Lower enterprise value than inventory, with limited customer exposure.",
+      "decision": "Reserve quick win if inventory data fails.",
+      "score": 4.1,
+      "rank": 2
+    },
+    {
+      "id": "UC03",
+      "name": "Inventory anomaly detection",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "chain": "Store operations",
+      "reason": "Stock movement reconciliation can use the same data pipeline and help resolve phantom inventory. Alerts still require cycle counts.",
+      "decision": "Bundle limited checks into pilot, avoid duplicate benefits.",
+      "score": 4.0,
+      "rank": 3
+    },
+    {
+      "id": "UC04",
+      "name": "Markdown and expiry optimisation",
+      "scores": [
+        5,
+        3,
+        3,
+        3,
+        3
+      ],
+      "chain": "Merchandising",
+      "reason": "High potential on waste but lot expiry, price history and execution labels may be incomplete. Price changes need controlled trials.",
+      "decision": "Later phase after expiry data capture.",
+      "score": 3.7,
+      "rank": 4
+    },
+    {
+      "id": "UC05",
+      "name": "Supplier delay prediction",
+      "scores": [
+        4,
+        3,
+        3,
+        4,
+        3
+      ],
+      "chain": "Sourcing",
+      "reason": "Availability depends on delivery reliability. Receipt timestamps and supplier events need joining before supervised modelling.",
+      "decision": "Later phase after delivery event history.",
+      "score": 3.5,
+      "rank": 5
+    },
+    {
+      "id": "UC06",
+      "name": "Store labour demand planning",
+      "scores": [
+        3,
+        4,
+        3,
+        3,
+        4
+      ],
+      "chain": "Store operations",
+      "reason": "Potential scheduling value, but workload and footfall labels are assumed immature. Employment and fairness controls add validation work.",
+      "decision": "Defer until workload labels and consultation exist.",
+      "score": 3.3,
+      "rank": 6
+    },
+    {
+      "id": "UC07",
+      "name": "Customer service assistant",
+      "scores": [
+        2,
+        4,
+        3,
+        3,
+        5
+      ],
+      "chain": "Customer service",
+      "reason": "A narrow FAQ service is feasible but policy accuracy and escalation matter. Its value is less directly tied to the main inventory problem.",
+      "decision": "Defer pending reliable knowledge base and call volumes.",
+      "score": 3.05,
+      "rank": 7
+    },
+    {
+      "id": "UC08",
+      "name": "Personalised offers",
+      "scores": [
+        4,
+        3,
+        2,
+        2,
+        3
+      ],
+      "chain": "Sales",
+      "reason": "Promising demand uplift depends on identity matching and lawful customer data use. Incrementality and consent are unverified.",
+      "decision": "Defer until consent and holdout design are ready.",
+      "score": 3.0,
+      "rank": 8
+    },
+    {
+      "id": "UC12",
+      "name": "Generative marketing content",
+      "scores": [
+        2,
+        4,
+        3,
+        2,
+        4
+      ],
+      "chain": "Marketing",
+      "reason": "Fast drafts are possible, but brand and factual review consume time. No measured spend or conversion baseline establishes material value.",
+      "decision": "Defer until campaign workflow and attribution exist.",
+      "score": 2.8,
+      "rank": 9
+    },
+    {
+      "id": "UC09",
+      "name": "Dynamic price optimisation",
+      "scores": [
+        4,
+        2,
+        2,
+        2,
+        2
+      ],
+      "chain": "Pricing",
+      "reason": "Needs elasticity, competitor data and guardrails. Margin attribution and price consistency create avoidable early complexity.",
+      "decision": "Defer until controlled price experiments are possible.",
+      "score": 2.7,
+      "rank": 10
+    },
+    {
+      "id": "UC10",
+      "name": "Computer vision shelf gaps",
+      "scores": [
+        4,
+        2,
+        1,
+        2,
+        2
+      ],
+      "chain": "Store operations",
+      "reason": "Camera placement, annotation and hardware add cost. Customer images and store lighting increase implementation risk.",
+      "decision": "Reject from first wave, reconsider after hardware trial.",
+      "score": 2.5,
+      "rank": 11
+    },
+    {
+      "id": "UC11",
+      "name": "Computer vision shrink detection",
+      "scores": [
+        4,
+        1,
+        1,
+        1,
+        1
+      ],
+      "chain": "Loss prevention",
+      "reason": "Sparse labels, surveillance exposure and false accusations make deployment difficult with limited internal skills.",
+      "decision": "Reject from first wave, require privacy and error review.",
+      "score": 2.05,
+      "rank": 12
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Base",
+      "weights": [
+        0.35,
+        0.2,
+        0.2,
+        0.15,
+        0.1
+      ],
+      "winner": "UC01",
+      "score": 4.35,
+      "gap": 0.25
+    },
+    {
+      "name": "Value emphasis",
+      "weights": [
+        0.5,
+        0.15,
+        0.15,
+        0.1,
+        0.1
+      ],
+      "winner": "UC01",
+      "score": 4.5,
+      "gap": 0.5
+    },
+    {
+      "name": "Speed and safety",
+      "weights": [
+        0.15,
+        0.3,
+        0.15,
+        0.15,
+        0.25
+      ],
+      "winner": "UC02",
+      "score": 4.55,
+      "gap": 0.39999999999999947
+    },
+    {
+      "name": "Data constrained",
+      "weights": [
+        0.2,
+        0.15,
+        0.4,
+        0.15,
+        0.1
+      ],
+      "winner": "UC01",
+      "score": 4.2,
+      "gap": 0.0
+    }
+  ],
+  "costs": [
+    [
+      "Custom",
+      "Discovery and design",
+      "person days",
+      40,
+      0.12,
+      "setup"
+    ],
+    [
+      "Custom",
+      "Data engineering",
+      "person days",
+      80,
+      0.15,
+      "setup"
+    ],
+    [
+      "Custom",
+      "Forecasting and validation",
+      "person days",
+      60,
+      0.18,
+      "setup"
+    ],
+    [
+      "Custom",
+      "ERP integration",
+      "person days",
+      50,
+      0.15,
+      "setup"
+    ],
+    [
+      "Custom",
+      "Security review",
+      "person days",
+      15,
+      0.2,
+      "setup"
+    ],
+    [
+      "Custom",
+      "Store training",
+      "store sessions",
+      40,
+      0.05,
+      "setup"
+    ],
+    [
+      "Custom",
+      "Cloud and backup",
+      "months",
+      12,
+      0.35,
+      "annual"
+    ],
+    [
+      "Custom",
+      "Application support",
+      "person days",
+      60,
+      0.15,
+      "annual"
+    ],
+    [
+      "Custom",
+      "Model monitoring and tuning",
+      "person days",
+      24,
+      0.18,
+      "annual"
+    ],
+    [
+      "Custom",
+      "Security audit",
+      "audit",
+      1,
+      1,
+      "annual"
+    ],
+    [
+      "Custom",
+      "Internal data owner allocation",
+      "person days",
+      24,
+      0.08,
+      "annual"
+    ],
+    [
+      "Custom",
+      "Exit and handover",
+      "person days",
+      10,
+      0.15,
+      "exit"
+    ],
+    [
+      "RELEX",
+      "Data and ERP integration",
+      "person days",
+      60,
+      0.15,
+      "setup"
+    ],
+    [
+      "RELEX",
+      "Configuration and validation",
+      "person days",
+      40,
+      0.18,
+      "setup"
+    ],
+    [
+      "RELEX",
+      "Security review",
+      "person days",
+      15,
+      0.2,
+      "setup"
+    ],
+    [
+      "RELEX",
+      "Store training",
+      "store sessions",
+      40,
+      0.05,
+      "setup"
+    ],
+    [
+      "RELEX",
+      "Subscription placeholder",
+      "store years",
+      40,
+      0.65,
+      "annual"
+    ],
+    [
+      "RELEX",
+      "Interface support",
+      "person days",
+      24,
+      0.15,
+      "annual"
+    ],
+    [
+      "RELEX",
+      "Internal data owner allocation",
+      "person days",
+      36,
+      0.08,
+      "annual"
+    ],
+    [
+      "RELEX",
+      "Security audit",
+      "audit",
+      1,
+      1,
+      "annual"
+    ],
+    [
+      "RELEX",
+      "Exit and export",
+      "person days",
+      20,
+      0.15,
+      "exit"
+    ],
+    [
+      "Blue Yonder",
+      "Data and ERP integration",
+      "person days",
+      70,
+      0.15,
+      "setup"
+    ],
+    [
+      "Blue Yonder",
+      "Configuration and validation",
+      "person days",
+      50,
+      0.18,
+      "setup"
+    ],
+    [
+      "Blue Yonder",
+      "Security review",
+      "person days",
+      15,
+      0.2,
+      "setup"
+    ],
+    [
+      "Blue Yonder",
+      "Store training",
+      "store sessions",
+      40,
+      0.05,
+      "setup"
+    ],
+    [
+      "Blue Yonder",
+      "Subscription placeholder",
+      "store years",
+      40,
+      0.75,
+      "annual"
+    ],
+    [
+      "Blue Yonder",
+      "Interface support",
+      "person days",
+      24,
+      0.15,
+      "annual"
+    ],
+    [
+      "Blue Yonder",
+      "Internal data owner allocation",
+      "person days",
+      36,
+      0.08,
+      "annual"
+    ],
+    [
+      "Blue Yonder",
+      "Security audit",
+      "audit",
+      1,
+      1,
+      "annual"
+    ],
+    [
+      "Blue Yonder",
+      "Exit and export",
+      "person days",
+      20,
+      0.15,
+      "exit"
+    ]
+  ],
+  "tco": {
+    "Custom": {
+      "setup": 40.1,
+      "annual": 20.439999999999998,
+      "exit": 1.5,
+      "years": [
+        46.114999999999995,
+        20.439999999999998,
+        21.462,
+        24.0351
+      ],
+      "total": 112.0521
+    },
+    "RELEX": {
+      "setup": 21.2,
+      "annual": 33.48,
+      "exit": 3.0,
+      "years": [
+        24.38,
+        33.48,
+        35.153999999999996,
+        39.911699999999996
+      ],
+      "total": 132.92569999999998
+    },
+    "Blue Yonder": {
+      "setup": 24.5,
+      "annual": 37.48,
+      "exit": 3.0,
+      "years": [
+        28.174999999999997,
+        37.48,
+        39.354,
+        44.3217
+      ],
+      "total": 149.33069999999998
+    }
+  },
+  "finance": {
+    "revenue": 24000,
+    "stockout": 0.039375,
+    "reduction": 0.15,
+    "recapture": 0.5,
+    "contribution": 0.25,
+    "inventory": 800,
+    "inventory_reduction": 0.08,
+    "noncapital_carry": 0.04,
+    "procurement": 12000,
+    "waste_rate": 0.015,
+    "waste_reduction": 0.1,
+    "discount": 0.12,
+    "adoption": [
+      0.35,
+      0.75,
+      1
+    ],
+    "contingency": 0.15,
+    "inflation": 0.05,
+    "contribution_benefit": 17.71875,
+    "release": 64.0,
+    "carry_benefit": 2.56,
+    "waste_benefit": 18.0,
+    "annual_benefit": 38.27875,
+    "cashflows": [
+      -46.114999999999995,
+      15.3575625,
+      32.84706250000001,
+      30.243650000000002
+    ],
+    "npv": 15.309419187317785,
+    "net": 32.333275000000015,
+    "operating_net": -31.666724999999985
+  },
+  "metrics": {
+    "naive_wape": 0.2613458197381245,
+    "naive_bias": 0.0003389974151447095,
+    "candidate_wape": 0.18292750752150516,
+    "candidate_bias": -0.0017280922920462737,
+    "rows": 84000,
+    "stores": 40,
+    "skus": 10,
+    "days": 210,
+    "holdout_rows": 11200,
+    "baseline_stockout_days": 441,
+    "baseline_eligible_days": 11200,
+    "baseline_stockout_rate": 0.039375,
+    "holdout_actual_units": 94396,
+    "baseline_lost_units": 1271
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Blue Yonder Demand and Data Services",
+      "url": "https://blueyonder.com/solutions/retail-planning/demand-and-data-services",
+      "claim": "Documents statistical and machine learning forecasts using internal and external data; supports demand-driver analysis.",
+      "limit": "Vendor capability description, not independent accuracy evidence or a price quotation."
+    },
+    {
+      "id": "S2",
+      "title": "Blue Yonder Inventory",
+      "url": "https://blueyonder.com/solutions/retail-planning/inventory",
+      "claim": "Documents allocation and replenishment, multi-echelon constraints, lifecycle workflows and forecast-based inventory flow.",
+      "limit": "Integration scope, service commitments, hosting and commercial terms require RFP confirmation."
+    },
+    {
+      "id": "S3",
+      "title": "RELEX Forecasting and Replenishment RFP",
+      "url": "https://www.relexsolutions.com/relex-forecasting-and-replenishment-rfp/",
+      "claim": "Describes product-location forecasts and daily order proposals that account for stock, open orders, lead times, packs and constraints.",
+      "limit": "Capabilities require scope and configuration validation. No case-specific vendor quote was obtained."
+    }
+  ],
+  "risks": [
+    [
+      "R1",
+      "Phantom inventory and missing receipts",
+      4,
+      5,
+      "Data owner",
+      "Reconcile receipts, sales and counts daily; quarantine negative or duplicate rows.",
+      "Missing feed >24h or critical stock error >1%",
+      "Freeze affected recommendations and cycle count."
+    ],
+    [
+      "R2",
+      "Censored demand and new items",
+      4,
+      4,
+      "Forecast lead",
+      "Flag stockouts, compare in-stock forecasts, use category analogues for new items.",
+      "WAPE > baseline for 2 weekly windows",
+      "Revert to incumbent plan and investigate."
+    ],
+    [
+      "R3",
+      "Supplier delay or pack mismatch",
+      3,
+      4,
+      "Buying lead",
+      "Use lead-time calendars, MOQ and pack rules; review open orders before approval.",
+      "Supplier fill rate <95%",
+      "Escalate shortages and apply manual allocation."
+    ],
+    [
+      "R4",
+      "Privacy or access breach",
+      2,
+      5,
+      "Security owner",
+      "Exclude customer identities, restrict roles, encrypt transfers, log exports.",
+      "Unauthorised access or PII in feed",
+      "Disable access, contain and invoke incident process."
+    ],
+    [
+      "R5",
+      "Low adoption and unsafe overrides",
+      4,
+      4,
+      "Operations lead",
+      "Train planners, show reasons and confidence flags, require override reason.",
+      "Approval <80% or unsigned order",
+      "Keep shadow mode and retrain users."
+    ],
+    [
+      "R6",
+      "Benefits fail to materialise",
+      4,
+      4,
+      "Finance sponsor",
+      "Matched controls and cash evidence; separate margin, waste and capital.",
+      "Pilot fails stockout or waste guardrail",
+      "Stop rollout and revise business case."
+    ],
+    [
+      "R7",
+      "Support dependency or vendor lock in",
+      3,
+      4,
+      "IT lead",
+      "Document code, export contract, escrow where relevant, named backup support.",
+      "No second maintainer or failed export test",
+      "Hold production gate until handover works."
+    ],
+    [
+      "R8",
+      "Batch outage or stale forecast",
+      3,
+      4,
+      "IT operations",
+      "Alert by 05:30, retry idempotently and retain last approved plan.",
+      "No valid batch by 06:00",
+      "Use signed incumbent min max for up to 48h."
+    ],
+    [
+      "R9",
+      "Apparel lifecycle and grocery expiry mismatch",
+      3,
+      4,
+      "Category lead",
+      "Start with repeat sellers; keep fresh expiry and fashion launch flows out of first pilot.",
+      "Expiry or markdown losses worsen >5%",
+      "Pause affected category and review policy."
+    ]
+  ],
+  "roadmap": [
+    [
+      "Weeks 1 to 2",
+      "Define and reconcile",
+      "Sponsor and data owner",
+      "Select 4 treatment and 4 matched control stores. Map IDs and inventory events. Capture six months of clean history.",
+      "Gate A: >=99% required fields, zero duplicate keys, stock errors <=1%, named support owner."
+    ],
+    [
+      "Weeks 3 to 6",
+      "Shadow forecasting",
+      "Forecast and buying leads",
+      "Backtest several horizons, build batch and approval screen, measure workload. Keep existing orders operational.",
+      "Gate B: WAPE <=22% and bias within +/-5%, valid open orders and pack rules."
+    ],
+    [
+      "Weeks 7 to 8",
+      "Procurement and readiness",
+      "IT and finance",
+      "Demonstrate both vendors against same data and edge cases. Obtain itemised quotes and exit commitments.",
+      "Gate C: pilot spend <=INR 12 lakh, security review complete, finance signs measured baseline."
+    ],
+    [
+      "Weeks 9 to 16",
+      "Controlled pilot",
+      "Operations lead",
+      "Run 8-week approved-order pilot on repeat grocery and basic apparel. Audit 100% of proposed orders and changes.",
+      "Gate D: >=15% relative stockout reduction vs controls, no >5% waste increase, approval >=80%."
+    ],
+    [
+      "Weeks 17 to 24",
+      "Staged rollout",
+      "Sponsor and IT operations",
+      "Expand 10, then 20, then 40 stores only after two stable weekly cycles per wave. Test restore and handover.",
+      "Gate E: signed TCO and viable downside case, service objectives met, finance confirms cash release."
+    ]
+  ]
+}
